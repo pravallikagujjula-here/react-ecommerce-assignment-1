@@ -1,55 +1,50 @@
-import { useState } from 'react';
-import './App.css';
-import Navbar from './components/Navbar';
-import Home from './pages/Home';
-import Cart from './pages/Cart';
-import ProductDetails from './pages/ProductDetails';
+import { useState } from "react";
+import { Routes, Route } from "react-router-dom";
+import "./App.css";
+import Navbar from "./components/Navbar";
+import Products from "./pages/Products";
+import Cart from "./pages/Cart";
+import ProductDetails from "./pages/ProductDetails";
 
 function App() {
   const [cart, setCart] = useState([]);
-  const [page, setPage] = useState('home');
-  const [selectedProduct, setSelectedProduct] = useState(null);
 
-  const addToCart = (product) => {
-    setCart([...cart, product]);
+  const addToCart = (product, quantity = 1) => {
+    setCart((prevCart) => {
+      const existingItem = prevCart.find((item) => item.id === product.id);
+
+      if (existingItem) {
+        return prevCart.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + quantity }
+            : item
+        );
+      }
+
+      return [...prevCart, { ...product, quantity }];
+    });
   };
 
-  const removeFromCart = (indexToRemove) => {
-    setCart(cart.filter((item, index) => index !== indexToRemove));
+  const removeFromCart = (idToRemove) => {
+    setCart(cart.filter((item) => item.id !== idToRemove));
   };
 
   const clearCart = () => {
     setCart([]);
   };
 
-  const openProduct = (product) => {
-    setSelectedProduct(product);
-    setPage('details');
-  };
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <div className="App">
-      <Navbar cartCount={cart.length} setPage={setPage} />
+      <Navbar cartCount={cartCount} />
 
-      {page === 'home' && (
-        <Home addToCart={addToCart} openProduct={openProduct} />
-      )}
-
-      {page === 'details' && selectedProduct && (
-        <ProductDetails
-          product={selectedProduct}
-          addToCart={addToCart}
-          setPage={setPage}
-        />
-      )}
-
-      {page === 'cart' && (
-        <Cart
-          cart={cart}
-          removeFromCart={removeFromCart}
-          clearCart={clearCart}
-        />
-      )}
+      <Routes>
+        <Route path="/" element={<Products addToCart={addToCart} />} />
+        <Route path="/products" element={<Products addToCart={addToCart} />} />
+        <Route path="/products/:id" element={<ProductDetails addToCart={addToCart} />} />
+        <Route path="/cart" element={<Cart cart={cart} removeFromCart={removeFromCart} clearCart={clearCart} />} />
+      </Routes>
     </div>
   );
 }

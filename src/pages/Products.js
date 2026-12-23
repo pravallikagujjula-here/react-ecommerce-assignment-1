@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import products from '../data/products';
-import ProductCard from '../components/ProductCard';
+import { useState } from "react";
+import products from "../data/products";
+import ProductCard from "../components/ProductCard";
 
-function Home({ addToCart, openProduct }) {
-  const [search, setSearch] = useState('');
+function Products({ addToCart }) {
+  const [search, setSearch] = useState("");
 
   const filteredProducts = products.filter((product) =>
     product.name.toLowerCase().includes(search.toLowerCase())
@@ -30,7 +30,6 @@ function Home({ addToCart, openProduct }) {
               key={product.id}
               product={product}
               addToCart={addToCart}
-              openProduct={openProduct}
             />
           ))}
         </div>
@@ -39,4 +38,4 @@ function Home({ addToCart, openProduct }) {
   );
 }
 
-export default Home;
+export default Products;

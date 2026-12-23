@@ -1,11 +1,13 @@
-function Navbar({ cartCount, setPage }) {
+import { Link } from "react-router-dom";
+
+function Navbar({ cartCount }) {
   return (
     <nav>
-      <h2 onClick={() => setPage('home')}>MyStore</h2>
+      <h2><Link to="/">MyStore</Link></h2>
       <div>
-        <span onClick={() => setPage('home')}>Home</span>
-        <span onClick={() => setPage('home')}>Products</span>
-        <span onClick={() => setPage('cart')}>Cart ({cartCount})</span>
+        <Link to="/">Home</Link>
+        <Link to="/products">Products</Link>
+        <Link to="/cart">Cart ({cartCount})</Link>
       </div>
     </nav>
   );

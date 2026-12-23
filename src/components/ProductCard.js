@@ -1,17 +1,21 @@
-function ProductCard({ product, addToCart, openProduct }) {
+import { Link } from "react-router-dom";
+
+function ProductCard({ product, addToCart }) {
   return (
     <div className="card">
-      <img
-        src={product.image}
-        alt={product.name}
-        className="product-image"
-        onClick={() => openProduct(product)}
-      />
-      <h3 onClick={() => openProduct(product)}>
-        {product.name}
-      </h3>
+      <Link to={`/products/${product.id}`}>
+        <img
+          src={product.image}
+          alt={product.name}
+          className="product-image"
+        />
+      </Link>
+      <h3>{product.name}</h3>
       <p className="category">{product.category}</p>
       <p>₹{product.price}</p>
+      <Link to={`/products/${product.id}`}>
+        <button>View Details</button>
+      </Link>
       <button onClick={() => addToCart(product)}>
         Add to Cart
       </button>
